@@ -3,64 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neko Pastry</title>
+    <title>Neko Pastry - Kalkulator HPP</title>
     <style>
         :root {
             --primary: #0F172A;
             --accent: #10B981;
+            --accent-light: #D1FAE5;
             --bg: #F8FAFC;
             --card: #FFFFFF;
             --text: #1E293B;
+            --muted: #64748B;
             --border: #E2E8F0;
+            --danger: #EF4444;
+            --warning-bg: #FEF3C7;
+            --warning-text: #D97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            margin: 0;
-            padding: 16px;
+            padding-bottom: 85px;
         }
 
         .container {
-            max-width: 600px;
+            max-width: 540px;
             margin: 0 auto;
+            padding: 16px;
         }
 
+        /* Header */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
+            padding-top: 8px;
         }
 
-        h1 {
-            font-size: 24px;
-            margin: 0;
+        header h1 {
+            font-size: 22px;
+            font-weight: 800;
             color: var(--primary);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
         }
 
-        .subtitle {
-            font-size: 14px;
-            color: #64748B;
-            margin-top: 4px;
+        header p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px;
         }
 
+        /* Cards */
         .card {
             background: var(--card);
+            border-radius: 16px;
             padding: 16px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
             margin-bottom: 16px;
         }
 
-        h2 {
-            font-size: 16px;
-            margin-top: 0;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
-            color: var(--primary);
         }
 
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Hero Card (Beranda) */
+        .hero-card {
+            background: var(--primary);
+            color: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .badge-active {
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .hero-sub {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-bottom: 16px;
+        }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 14px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .metric-exact {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-left: 4px;
+            font-weight: 500;
+        }
+
+        .metric-sell {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+            text-align: right;
+        }
+
+        /* Grid Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 6px 0 2px;
+        }
+
+        /* Forms & Inputs */
         .form-group {
             margin-bottom: 12px;
         }
@@ -68,428 +191,431 @@
         label {
             display: block;
             font-size: 12px;
-            color: #64748B;
-            margin-bottom: 4px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
         }
 
         input, select {
             width: 100%;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            box-sizing: border-box;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .row-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:active {
+            opacity: 0.85;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-donate {
+            background: #F59E0B;
+            color: #FFFFFF;
+        }
+
+        /* Lists & Tables */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .item-meta {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 8px;
             font-size: 14px;
         }
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: var(--primary);
+        .btn-icon.del {
+            color: var(--danger);
+        }
+
+        .badge-est {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Recipe Summary Box */
+        .recipe-summary {
+            background: var(--primary);
             color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        button.secondary {
-            background-color: var(--accent);
-            margin-top: 8px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-top: 12px;
         }
 
-        th, td {
-            text-align: left;
-            padding: 8px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-        }
-
-        .summary-card {
-            background: var(--primary);
-            color: white;
-            border-radius: 12px;
-            padding: 16px;
-            position: sticky;
-            bottom: 16px;
-        }
-
-        .summary-header {
+        .summary-lines {
             font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            opacity: 0.8;
+            line-height: 1.7;
+            color: #CBD5E1;
         }
 
-        .summary-value {
-            font-size: 32px;
-            font-weight: bold;
-            margin: 4px 0;
+        .summary-lines strong {
+            color: white;
         }
 
-        .summary-sub {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .nav-tabs {
-            display: flex;
-            justify-content: space-around;
-            background: white;
-            padding: 12px 0;
+        /* Bottom Navigation */
+        .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
-            width: 100%;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            right: 0;
+            background: #FFFFFF;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 12px;
+            z-index: 100;
         }
 
-        .tab-item {
-            text-align: center;
-            color: #64748B;
-            text-decoration: none;
-            font-size: 12px;
-        }
-
-        .tab-item.active {
-            color: var(--accent);
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 11px;
             font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            width: 25%;
         }
 
-        .content-section {
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Tab Sections */
+        .tab-section {
             display: none;
-            padding-bottom: 80px;
         }
 
-        .content-section.active {
+        .tab-section.active {
             display: block;
         }
 
-        .danger-zone {
-            margin-top: 24px;
-            border-top: 1px solid var(--border);
-            padding-top: 16px;
+        .recipe-card-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
         }
 
-        .btn-delete {
-            background-color: #EF4444;
-            color: white;
+        .recipe-card-item.selected {
+            border-color: var(--accent);
+            background: #F0FDF4;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div>
-                <h1>Neko Pastry</h1>
-                <div class="subtitle">Berapa sih HPP-mu?</div>
-            </div>
-        </header>
+<div class="container">
+    <!-- Header Utama -->
+    <header>
+        <h1>NEKO PASTRY</h1>
+        <p>Berapa sih HPP-mu?</p>
+    </header>
 
-        <!-- Section 1: Input Nota -->
-        <div id="section-notes" class="content-section active">
-            <div class="card">
-                <h2>1. Input Nota Bahan Baku</h2>
-                <div class="form-group">
-                    <label>Nama Bahan</label>
-                    <input type="text" id="note-name" placeholder="Contoh: Tepung, Mentega">
+    <!-- ================= TAB 1: BERANDA ================= -->
+    <div id="tab-home" class="tab-section active">
+        <div class="hero-card" onclick="switchTab('recipes')">
+            <span class="badge-active">RESEP AKTIF</span>
+            <div class="hero-title" id="home-active-name">Belum Ada Resep</div>
+            <div class="hero-sub" id="home-active-portions">Takaran untuk 1 Porsi</div>
+            
+            <div class="hero-metrics">
+                <div>
+                    <div class="metric-label">ESTIMASI HPP / PORSI</div>
+                    <div>
+                        <span class="metric-value" id="home-active-hpp">0K</span>
+                        <span class="metric-exact" id="home-active-exact">(0)</span>
+                    </div>
                 </div>
+                <div>
+                    <div class="metric-label" style="text-align: right;">Rekomendasi Jual (Margin 40%)</div>
+                    <div class="metric-sell" id="home-active-sell">0K</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box" onclick="switchTab('database')">
+                <div class="card-title">Database Bahan</div>
+                <div class="stat-num" id="stat-ingredients">0</div>
+                <div class="card-subtitle">Item nota tersimpan</div>
+            </div>
+            <div class="stat-box" onclick="switchTab('recipes')">
+                <div class="card-title">Daftar Resep</div>
+                <div class="stat-num" id="stat-recipes">0</div>
+                <div class="card-subtitle">Menu terhitung</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 12px;">AKSI CEPAT</div>
+            <div class="row-2">
+                <button class="btn btn-accent" onclick="createNewRecipe()">+ Buat Resep Baru</button>
+                <button class="btn btn-outline" onclick="switchTab('database')">Input Nota Belanja</button>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px;">
+            <div class="card-title">DAFTAR RESEP TERSIMPAN</div>
+            <span style="font-size: 11px; color: var(--muted);">Ketuk untuk buka</span>
+        </div>
+        <div id="home-recipe-list"></div>
+    </div>
+
+    <!-- ================= TAB 2: DATABASE BAHAN ================= -->
+    <div id="tab-database" class="tab-section">
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 12px;">Input Nota Bahan Baku</div>
+            <div class="form-group">
+                <label>Nama Bahan</label>
+                <input type="text" id="db-name" placeholder="Contoh: Tepung Terigu, Mentega">
+            </div>
+            <div class="row-2">
                 <div class="form-group">
-                    <label>Total Harga (Rupiah)</label>
-                    <input type="number" id="note-price" placeholder="Contoh: 15000">
+                    <label>Harga Beli (Rupiah)</label>
+                    <input type="number" id="db-price" placeholder="Contoh: 15000">
                 </div>
                 <div class="form-group">
                     <label>Berat / Isi Kemasan</label>
-                    <div style="display: flex; gap: 8px;">
-                        <input type="number" id="note-weight" placeholder="Contoh: 1">
-                        <select id="note-unit" style="flex: 0 0 100px;">
+                    <div class="row-input">
+                        <input type="number" id="db-amount" value="1">
+                        <select id="db-unit" style="width: 85px;">
                             <option value="kg">kg</option>
-                            <option value="liter">Liter</option>
-                            <option value="pack">Pack</option>
-                            <option value="pcs">Pcs</option>
+                            <option value="g">g</option>
+                            <option value="L">L</option>
+                            <option value="ml">ml</option>
+                            <option value="pcs">pcs</option>
                         </select>
                     </div>
                 </div>
-                <button onclick="saveNote()">+ Simpan ke Database</button>
             </div>
-
-            <div class="card">
-                <h2>Daftar Harga Bahan</h2>
-                <table id="notes-table">
-                    <thead>
-                        <tr>
-                            <th>Bahan</th>
-                            <th>Harga Satuan</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+            <button class="btn btn-primary" onclick="addIngredientToDB()">+ SIMPAN KE DATABASE</button>
         </div>
 
-        <!-- Section 2: Input Resep -->
-        <div id="section-recipes" class="content-section">
-            <div class="card">
-                <h2>2. Kalkulasi Resep</h2>
-                <div class="form-group">
-                    <label>Nama Menu</label>
-                    <input type="text" id="recipe-name" placeholder="Contoh: Choco Lava Cake">
-                </div>
-                <div class="form-group">
-                    <label>Hasil (Porsi)</label>
-                    <input type="number" id="recipe-portions" value="1">
-                </div>
-                
-                <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;">
-                
-                <h3 style="font-size: 14px; margin-bottom: 8px;">Pemakaian Bahan</h3>
-                <div class="form-group">
-                    <label>Pilih Bahan</label>
-                    <select id="recipe-ingredient-select"></select>
-                </div>
-                <div class="form-group">
-                    <label>Jumlah yang Digunakan</label>
-                    <input type="number" id="recipe-ingredient-amount" placeholder="Dalam gram / ml">
-                </div>
-                <button class="secondary" onclick="addIngredientToRecipe()">+ Tambah Bahan ke Resep</button>
-
-                <table id="recipe-ingredients-table" style="margin-top: 16px;">
-                    <thead>
-                        <tr>
-                            <th>Bahan</th>
-                            <th>Jumlah</th>
-                            <th>Biaya</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">DAFTAR HARGA BAHAN</div>
+                <span class="card-subtitle" id="db-count-badge">0 item</span>
             </div>
-        </div>
-
-        <!-- Section 3: Kemasan -->
-        <div id="section-packaging" class="content-section">
-            <div class="card">
-                <h2>3. Biaya Kemasan</h2>
-                <div class="form-group">
-                    <label>Biaya Kemasan per Porsi (Rupiah)</label>
-                    <input type="number" id="packaging-cost" placeholder="Contoh: 1000" oninput="calculateHPP()">
-                </div>
+            <div class="form-group">
+                <input type="text" id="db-search" placeholder="Cari bahan di nota..." oninput="renderDatabase()">
             </div>
-        </div>
-
-        <!-- Section 4: Pengaturan -->
-        <div id="section-settings" class="content-section">
-            <div class="card">
-                <h2>4. Biaya Operasional</h2>
-                <div class="form-group">
-                    <label>Estimasi Gas, Air, Listrik (%)</label>
-                    <input type="number" id="operational-percent" value="12" oninput="calculateHPP()">
-                </div>
-                <div class="danger-zone">
-                    <h3 style="font-size: 14px; color: #EF4444; margin-top: 0;">Dukung Kami</h3>
-                    <p style="font-size: 12px; color: #64748B; margin-bottom: 12px;">Sukai aplikasi ini? Traktir kami kopi agar terus berkembang.</p>
-                    <button class="btn-delete" onclick="alert('Terima kasih atas dukungannya!')">Donasi via Saweria</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sticky Summary -->
-        <div class="summary-card">
-            <div class="summary-header">Estimasi HPP / Porsi</div>
-            <div class="summary-value" id="hpp-display">0K</div>
-            <div class="summary-sub" id="hpp-detail">Subtotal: 0K | Kemasan: 0K | Operasional: 0K</div>
+            <div id="db-list"></div>
         </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="nav-tabs">
-        <a href="#notes" class="tab-item active" onclick="switchTab('notes')">Database</a>
-        <a href="#recipes" class="tab-item" onclick="switchTab('recipes')">Resep</a>
-        <a href="#packaging" class="tab-item" onclick="switchTab('packaging')">Kemasan</a>
-        <a href="#settings" class="tab-item" onclick="switchTab('settings')">Pengaturan</a>
-    </nav>
+    <!-- ================= TAB 3: RESEP ================= -->
+    <div id="tab-recipes" class="tab-section">
+        <div class="card">
+            <div class="row-input" style="margin-bottom: 12px;">
+                <select id="recipe-selector" onchange="selectRecipe(this.value)"></select>
+                <button class="btn btn-accent" style="width: auto; padding: 0 16px;" onclick="createNewRecipe()">+ Baru</button>
+            </div>
+            <div class="row-2">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Nama Resep / Menu</label>
+                    <input type="text" id="rec-name" oninput="updateRecipeMeta()">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Hasil (Porsi)</label>
+                    <input type="number" id="rec-portions" min="1" value="1" oninput="updateRecipeMeta()">
+                </div>
+            </div>
+        </div>
 
-    <script>
-        let db = {
-            notes: JSON.parse(localStorage.getItem('notes')) || [],
-            recipes: JSON.parse(localStorage.getItem('recipes')) || [],
-            activeRecipeIndex: 0,
-            packagingCost: parseFloat(localStorage.getItem('packagingCost')) || 0,
-            operationalPercent: parseFloat(localStorage.getItem('operationalPercent')) || 12
-        };
+        <!-- 1. Bahan Utama -->
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 10px;">1. BAHAN UTAMA (DARI NOTA)</div>
+            <div class="form-group">
+                <select id="rec-ing-select"></select>
+            </div>
+            <div class="row-input" style="margin-bottom: 12px;">
+                <input type="number" id="rec-ing-amount" placeholder="Takaran pakai">
+                <select id="rec-ing-unit" style="width: 85px;">
+                    <option value="g">g</option>
+                    <option value="ml">ml</option>
+                    <option value="pcs">pcs</option>
+                </select>
+                <button class="btn btn-primary" style="width: auto; padding: 0 16px;" onclick="addIngToRecipe()">+ Tambah</button>
+            </div>
+            <div id="rec-ing-list"></div>
+        </div>
 
-        function formatK(num) {
-            if (isNaN(num) || num === 0) return '0K';
-            let formatted = (num / 1000).toFixed(1);
-            if (formatted.endsWith('.0')) {
-                formatted = formatted.slice(0, -2);
-            }
-            return formatted + 'K';
-        }
+        <!-- 2. Bahan Pelengkap / Estimasi -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">2. BAHAN PELENGKAP / ESTIMASI</div>
+                    <div class="card-subtitle">Garam, bumbu dasar, penyedap (tanpa nota)</div>
+                </div>
+                <span class="badge-est">Estimasi</span>
+            </div>
+            <div class="row-input" style="margin-bottom: 12px;">
+                <input type="text" id="rec-est-name" placeholder="Misal: Garam & Kaldu">
+                <input type="number" id="rec-est-cost" placeholder="Biaya (Rp)" style="width: 120px;">
+                <button class="btn" style="background: #F59E0B; color: white; width: 46px; font-size: 18px;" onclick="addEstToRecipe()">+</button>
+            </div>
+            <div id="rec-est-list"></div>
+        </div>
 
-        function saveToStorage() {
-            localStorage.setItem('notes', JSON.stringify(db.notes));
-            localStorage.setItem('recipes', JSON.stringify(db.recipes));
-            localStorage.setItem('packagingCost', db.packagingCost);
-            localStorage.setItem('operationalPercent', db.operationalPercent);
-        }
+        <!-- 3. Kemasan -->
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 4px;">3. KEMASAN</div>
+            <div class="card-subtitle" style="margin-bottom: 12px;">Biaya cup, box, stiker, atau packaging per porsi</div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label>Biaya Kemasan per Porsi / Cup (Rp)</label>
+                <input type="number" id="rec-packaging" placeholder="Contoh: 1500" oninput="updateRecipeMeta()">
+            </div>
+        </div>
 
-        function switchTab(tabId) {
-            document.querySelectorAll('.content-section').forEach(section => {
-                section.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-item').forEach(tab => {
-                tab.classList.remove('active');
-            });
+        <!-- 4. Operasional -->
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 4px;">4. OPERASIONAL</div>
+            <div class="card-subtitle" style="margin-bottom: 12px;">Estimasi pemakaian gas, air, dan listrik produksi</div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label>Persentase Biaya Operasional (%)</label>
+                <input type="number" id="rec-ops-percent" value="12" oninput="updateRecipeMeta()">
+            </div>
+        </div>
 
-            document.getElementById(`section-${tabId}`).classList.add('active');
-            event.currentTarget.classList.add('active');
-            
-            if(tabId === 'settings') {
-                document.getElementById('operational-percent').value = db.operationalPercent;
-            }
-            if(tabId === 'packaging') {
-                document.getElementById('packaging-cost').value = db.packagingCost;
-            }
-        }
+        <!-- Ringkasan HPP -->
+        <div class="recipe-summary">
+            <div class="summary-lines">
+                <div>Subtotal Bahan: <strong id="sum-subtotal">0K</strong></div>
+                <div>Kemasan: <strong id="sum-packaging">0K</strong></div>
+                <div>Operasional (<span id="sum-ops-pct">12</span>%): <strong id="sum-ops">0K</strong></div>
+                <div style="color: var(--accent); margin-top: 4px;">Total (<span id="sum-portions">1</span> Porsi): <strong id="sum-total" style="color: var(--accent);">0K</strong></div>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 28px; font-weight: 800; line-height: 1;" id="sum-hpp-k">0K</div>
+                <div style="font-size: 10px; color: #94A3B8; margin: 4px 0;">ESTIMASI HPP</div>
+                <div style="font-size: 12px; color: #CBD5E1;" id="sum-hpp-exact">0 / porsi</div>
+            </div>
+        </div>
 
-        function saveNote() {
-            const name = document.getElementById('note-name').value;
-            const price = parseFloat(document.getElementById('note-price').value);
-            const weight = parseFloat(document.getElementById('note-weight').value);
-            const unit = document.getElementById('note-unit').value;
+        <div class="row-input" style="margin-top: 12px;">
+            <button class="btn btn-accent" onclick="copyRecipeSummary()">Salin Rincian HPP</button>
+            <button class="btn btn-outline" style="width: 54px; color: var(--danger);" onclick="deleteCurrentRecipe()">🗑️</button>
+        </div>
+    </div>
 
-            if(!name || !price || !weight) return alert('Lengkapi data nota');
+    <!-- ================= TAB 4: PENGATURAN ================= -->
+    <div id="tab-settings" class="tab-section">
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 12px;">Pengaturan Kalkulasi</div>
+            <div class="form-group">
+                <label>Default Persentase Operasional (Gas, Air, Listrik %)</label>
+                <div class="row-input">
+                    <input type="number" id="set-default-ops" value="12">
+                    <button class="btn btn-primary" style="width: auto; padding: 0 20px;" onclick="saveDefaultOps()">Simpan</button>
+                </div>
+                <div class="card-subtitle" style="margin-top: 6px;">Otomatis diterapkan setiap kali membuat resep baru.</div>
+            </div>
+        </div>
 
-            const unitMultipliers = { 'kg': 1000, 'liter': 1000, 'pack': 1, 'pcs': 1 };
-            const weightInGrams = weight * unitMultipliers[unit];
-            const pricePerGram = price / weightInGrams;
-
-            db.notes.push({ id: Date.now(), name, pricePerGram, unit });
-            saveToStorage();
-            renderNotes();
-            renderIngredientSelect();
-            document.getElementById('note-name').value = '';
-            document.getElementById('note-price').value = '';
-            document.getElementById('note-weight').value = '';
-        }
-
-        function deleteNote(id) {
-            db.notes = db.notes.filter(n => n.id !== id);
-            saveToStorage();
-            renderNotes();
-            renderIngredientSelect();
-        }
-
-        function renderNotes() {
-            const tbody = document.querySelector('#notes-table tbody');
-            tbody.innerHTML = '';
-            db.notes.forEach(note => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${note.name}</td>
-                    <td>${formatK(note.pricePerGram)} per ${note.unit}</td>
-                    <td><button onclick="deleteNote(${note.id})" style="background:none; color:red; padding:4px;">Hapus</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function renderIngredientSelect() {
-            const select = document.getElementById('recipe-ingredient-select');
-            select.innerHTML = '';
-            db.notes.forEach(note => {
-                const opt = document.createElement('option');
-                opt.value = note.id;
-                opt.textContent = `${note.name} (${formatK(note.pricePerGram)}/${note.unit})`;
-                select.appendChild(opt);
-            });
-        }
-
-        function addIngredientToRecipe() {
-            const noteId = parseInt(document.getElementById('recipe-ingredient-select').value);
-            const amount = parseFloat(document.getElementById('recipe-ingredient-amount').value);
-            
-            if(!amount) return alert('Masukkan jumlah');
-
-            const note = db.notes.find(n => n.id === noteId);
-            if(!note) return;
-
-            if(!db.recipes[db.ingredients = [];
-            }
-
-            const cost = note.pricePerGram * amount;
-            db.recipes[db.activeRecipeIndex].ingredients.push({
-                noteId,
-                name: note.name,
-                amount,
-                unit: note.unit,
-                cost
-            });
-
-            saveToStorage();
-            renderRecipeIngredients();
-            calculateHPP();
-            document.getElementById('recipe-ingredient-amount').value = '';
-        }
-
-        function deleteIngredient(index) {
-            db.recipes[db.activeRecipeIndex].ingredients.splice(index, 1);
-            saveToStorage();
-            renderRecipeIngredients();
-            calculateHPP();
-        }
-
-        function renderRecipeIngredients() {
-            const tbody = document.querySelector('#recipe-ingredients-table tbody');
-            tbody.innerHTML = '';
-            if(db.recipes[db.activeRecipeIndex]) {
-                db.recipes[db.activeRecipeIndex].ingredients.forEach((ing, index) => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${ing.name}</td>
-                        <td>${ing.amount} ${ing.unit}</td>
-                        <td>${formatK(ing.cost)}</td>
-                        <td><button onclick="deleteIngredient(${index})" style="background:none; color:red; padding:4px;">Hapus</button></td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-        }
-
-        function calculateHPP() {
-            db.packagingCost = parseFloat(document.getElementById('packaging-cost').value) || 0;
-            db.operationalPercent = parseFloat(document.getElementById('operational-percent').value) || 0;
-            saveToStorage();
-
-            let subtotal = 0;
-            if(db.recipes[db.activeRecipeIndex]) {
-                subtotal = db.recipes[db.activeRecipeIndex].ingredients.reduce((sum, i) => sum + i.cost, 0);
-            }
-
-            const operationalCost = (subtotal * db.operationalPercent) / 100;
-            const totalHPP = subtotal + db.packagingCost + operationalCost;
-
-            document.getElementById('hpp-display').textContent = formatK(totalHPP);
-            document.getElementById('hpp-detail').textContent = 
-                `Sub: ${formatK(subtotal)} | Kemasan: ${formatK(db.packagingCost)} | Ops (${db.operationalPercent}%): ${formatK(operationalCost)}`;
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            renderNotes();
-            renderIngredientSelect();
-            renderRecipeIngredients();
-            calculateHPP();
-        });
-    </script>
-</body>
-</html>
+        <!--
